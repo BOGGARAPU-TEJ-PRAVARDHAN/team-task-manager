@@ -6,34 +6,23 @@ export default function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const [loading, setLoading] = useState(false);
-
     const handleLogin = async () => {
 
         try {
 
-            setLoading(true);
-
             const res = await axios.post(
-
-                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/auth/login",
-
+                "https://team-task-manager-production-7970.up.railway.app/api/auth/login",
                 {
                     email,
                     password
                 }
-
             );
 
-            console.log(res.data);
-
-            // SAVE TOKEN
             localStorage.setItem(
                 "token",
                 res.data.token
             );
 
-            // SAVE USER
             localStorage.setItem(
                 "user",
                 JSON.stringify(res.data.user)
@@ -41,7 +30,6 @@ export default function Login() {
 
             alert("Login Successful");
 
-            // REFRESH APP
             window.location.reload();
 
         } catch(err) {
@@ -49,18 +37,9 @@ export default function Login() {
             console.log(err);
 
             alert(
-
-                err?.response?.data?.message
-
-                ||
-
+                err.response?.data?.message ||
                 "Login Failed"
-
             );
-
-        } finally {
-
-            setLoading(false);
 
         }
 
@@ -68,93 +47,62 @@ export default function Login() {
 
     return (
 
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-700 via-blue-600 to-cyan-500 px-4">
+        <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-900 to-cyan-700">
 
-            <div className="bg-white/95 backdrop-blur-lg p-10 rounded-3xl shadow-2xl w-full max-w-md">
+            <div className="bg-white shadow-2xl rounded-3xl p-10 w-[400px]">
 
-                {/* TITLE */}
-                <div className="text-center mb-8">
+                <h1 className="text-4xl font-bold text-center mb-3">
+                    Team Task Manager
+                </h1>
 
-                    <h1 className="text-4xl font-bold text-gray-800 mb-2">
-                        Team Task Manager
-                    </h1>
+                <p className="text-gray-500 text-center mb-8">
+                    Login to manage projects and tasks
+                </p>
 
-                    <p className="text-gray-500">
-                        Login to manage projects and tasks
-                    </p>
-
-                </div>
-
-                {/* EMAIL */}
                 <input
                     type="email"
-                    placeholder="Enter Email"
-                    className="border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none w-full p-4 mb-4 rounded-xl"
+                    placeholder="Email"
+                    className="w-full border p-4 rounded-xl mb-5 outline-none focus:ring-2 focus:ring-blue-500"
                     value={email}
                     onChange={(e) =>
                         setEmail(e.target.value)
                     }
                 />
 
-                {/* PASSWORD */}
                 <input
                     type="password"
-                    placeholder="Enter Password"
-                    className="border border-gray-300 focus:ring-2 focus:ring-blue-400 outline-none w-full p-4 mb-6 rounded-xl"
+                    placeholder="Password"
+                    className="w-full border p-4 rounded-xl mb-6 outline-none focus:ring-2 focus:ring-blue-500"
                     value={password}
                     onChange={(e) =>
                         setPassword(e.target.value)
                     }
                 />
 
-                {/* BUTTON */}
                 <button
-                    className="bg-gradient-to-r from-indigo-600 to-blue-500 hover:opacity-90 text-white w-full py-4 rounded-xl font-semibold text-lg transition"
+                    className="w-full bg-blue-700 hover:bg-blue-800 text-white p-4 rounded-xl text-lg font-semibold transition"
                     onClick={handleLogin}
-                    disabled={loading}
                 >
-
-                    {
-
-                        loading
-
-                        ?
-
-                        "Logging in..."
-
-                        :
-
-                        "Login"
-
-                    }
-
+                    Login
                 </button>
 
-                {/* DEMO */}
-                <div className="mt-6 bg-gray-100 p-4 rounded-xl">
+                <div className="bg-gray-100 mt-8 p-4 rounded-xl text-sm">
 
-                    <p className="text-sm text-gray-600 mb-2 font-semibold">
+                    <h2 className="font-bold mb-2">
                         Demo Accounts
+                    </h2>
+
+                    <p>
+                        Admin: admin@gmail.com
                     </p>
 
-                    <div className="text-sm space-y-1">
+                    <p>
+                        Member: member@gmail.com
+                    </p>
 
-                        <p>
-                            Admin:
-                            admin@gmail.com
-                        </p>
-
-                        <p>
-                            Member:
-                            member@gmail.com
-                        </p>
-
-                        <p>
-                            Password:
-                            123456
-                        </p>
-
-                    </div>
+                    <p>
+                        Password: 123456
+                    </p>
 
                 </div>
 
