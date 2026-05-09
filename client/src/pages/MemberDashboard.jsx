@@ -31,12 +31,11 @@ export default function MemberDashboard() {
 
             setTasks(myTasks);
 
-        } catch(err) {
+        } catch (err) {
 
             console.log(err);
 
         }
-
     };
 
     useEffect(() => {
@@ -63,95 +62,117 @@ export default function MemberDashboard() {
 
             fetchTasks();
 
-        } catch(err) {
+        } catch (err) {
 
             console.log(err);
 
-        }
+            alert("Error Updating Task");
 
+        }
     };
 
     return (
 
         <div className="p-10">
 
-            <h1 className="text-4xl font-bold mb-2">
-                Member Dashboard
-            </h1>
+            <div className="flex justify-between items-center mb-10">
 
-            <p className="text-gray-600 mb-8">
-                View and update your assigned tasks
-            </p>
+                <div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <h1 className="text-5xl font-bold">
+                        Member Dashboard
+                    </h1>
+
+                    <p className="text-gray-600 mt-3 text-xl">
+                        View and update assigned tasks
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div className="grid gap-6">
 
                 {
+                    tasks.length === 0
+
+                    ?
+
+                    (
+
+                        <div className="bg-white p-10 rounded-3xl shadow text-center">
+
+                            <h2 className="text-3xl font-bold text-gray-500">
+                                No Tasks Assigned
+                            </h2>
+
+                        </div>
+                    )
+
+                    :
+
                     tasks.map((task) => (
 
                         <div
                             key={task._id}
-                            className="bg-white p-6 rounded-3xl shadow-xl"
+                            className="bg-white p-8 rounded-3xl shadow-lg"
                         >
 
-                            <h2 className="text-2xl font-bold mb-2">
-                                {task.title}
-                            </h2>
+                            <div className="flex justify-between items-start">
 
-                            <p className="text-gray-600 mb-4">
-                                {task.description}
-                            </p>
+                                <div>
 
-                            <p className="mb-2">
-                                Status:
-                                {" "}
-                                <span className="font-semibold">
-                                    {task.status}
-                                </span>
-                            </p>
+                                    <h2 className="text-3xl font-bold">
+                                        {task.title}
+                                    </h2>
 
-                            <p className="mb-4">
-                                Due:
-                                {" "}
-                                {
-                                    new Date(
-                                        task.dueDate
-                                    ).toLocaleDateString()
-                                }
-                            </p>
+                                    <p className="text-gray-600 mt-4">
+                                        {task.description}
+                                    </p>
 
-                            <select
-                                className="border p-3 rounded-xl w-full"
-                                value={task.status}
-                                onChange={(e) =>
-                                    updateStatus(
-                                        task._id,
-                                        e.target.value
-                                    )
-                                }
-                            >
+                                    <p className="mt-4 text-lg">
+                                        Status:
+                                        {" "}
+                                        <span className="font-bold">
+                                            {task.status}
+                                        </span>
+                                    </p>
 
-                                <option value="Todo">
-                                    Todo
-                                </option>
+                                </div>
 
-                                <option value="In Progress">
-                                    In Progress
-                                </option>
+                                <select
+                                    value={task.status}
+                                    onChange={(e) =>
+                                        updateStatus(
+                                            task._id,
+                                            e.target.value
+                                        )
+                                    }
+                                    className="border-2 border-gray-300 rounded-xl px-4 py-3"
+                                >
 
-                                <option value="Completed">
-                                    Completed
-                                </option>
+                                    <option value="Pending">
+                                        Pending
+                                    </option>
 
-                            </select>
+                                    <option value="In Progress">
+                                        In Progress
+                                    </option>
+
+                                    <option value="Completed">
+                                        Completed
+                                    </option>
+
+                                </select>
+
+                            </div>
 
                         </div>
-
                     ))
                 }
 
             </div>
 
         </div>
-
     );
 }
