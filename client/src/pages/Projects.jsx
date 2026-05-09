@@ -17,7 +17,7 @@ export default function Projects() {
 
             const res = await axios.get(
 
-                "http://localhost:5000/api/projects",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/projects",
 
                 {
                     headers: {
@@ -44,7 +44,7 @@ export default function Projects() {
 
             await axios.post(
 
-                "http://localhost:5000/api/projects",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/projects",
 
                 {
                     title,

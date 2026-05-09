@@ -25,7 +25,7 @@ export default function Dashboard() {
 
             const res = await axios.get(
 
-                "http://localhost:5000/api/tasks",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/tasks",
 
                 {
                     headers: {
@@ -52,7 +52,7 @@ export default function Dashboard() {
 
             const res = await axios.get(
 
-                "http://localhost:5000/api/projects",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/projects",
 
                 {
                     headers: {
@@ -79,7 +79,7 @@ export default function Dashboard() {
 
             const res = await axios.get(
 
-                "http://localhost:5000/api/users",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/users",
 
                 {
                     headers: {
@@ -106,7 +106,7 @@ export default function Dashboard() {
 
             await axios.post(
 
-                "http://localhost:5000/api/tasks",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/tasks",
 
                 {
                     title,
@@ -149,7 +149,7 @@ export default function Dashboard() {
 
             await axios.put(
 
-                `http://localhost:5000/api/tasks/${id}`,
+                `https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/tasks/${id}`,
 
                 {
                     status

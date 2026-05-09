@@ -18,7 +18,7 @@ export default function MemberDashboard() {
 
             const res = await axios.get(
 
-                "http://localhost:5000/api/tasks",
+                "https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/tasks",
 
                 {
                     headers: {
@@ -54,7 +54,7 @@ export default function MemberDashboard() {
 
             await axios.put(
 
-                `http://localhost:5000/api/tasks/${id}`,
+                `https://team-task-manager-production-7970.up.railway.apphttps://team-task-manager-production-7970.up.railway.app/api/tasks/${id}`,
 
                 {
                     status
